@@ -1,0 +1,21 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Node
+node_modules/
+
+# Portable Git
+.mingit/
+mingit.zip
+
+# Temp
+*.log
+*.tmp
+
+assets/video/

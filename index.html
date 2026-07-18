@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="NEXUS — Premium 3D Architectural Visualization Studio. Cinematic Blender renders, photorealistic interiors, and immersive floorplan experiences.">
+
+    <meta name="keywords"
+        content="Blender,3D,Architecture,Visualization,Portfolio,Interior,Floorplan,ArchViz,Rendering">
+
+    <meta name="theme-color" content="#050505">
+
+    <meta name="color-scheme" content="dark">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="NEXUS | Architecting Digital Reality">
+    <meta property="og:description" content="Premium 3D Architectural Visualization Studio. Cinematic Blender renders, photorealistic interiors, and immersive floorplan experiences.">
+    <meta property="og:image" content="assets/images/living-room-wide.png">
+    <meta property="og:url" content="https://nexusstudio.com">
+    <meta property="og:site_name" content="NEXUS Studio">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NEXUS | Architecting Digital Reality">
+    <meta name="twitter:description" content="Premium 3D Architectural Visualization. Cinematic Blender renders and immersive experiences.">
+    <meta name="twitter:image" content="assets/images/living-room-wide.png">
+
+    <title>NEXUS | Architecting Digital Reality</title>
+
+    <!-- ===========================
+     PRECONNECT
+============================ -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- ===========================
+     GOOGLE FONTS
+============================ -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- ===========================
+     LOCAL LIBRARIES (OFFLINE)
+============================ -->
+
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/lenis.min.js"></script>
+    <script src="js/three.min.js"></script>
+
+    <!-- ===========================
+     CSS
+============================ -->
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <!-- Page Transition Overlay -->
+    <div id="page-transition" aria-hidden="true">
+        <div class="transition-slice"></div>
+        <div class="transition-slice"></div>
+        <div class="transition-slice"></div>
+        <div class="transition-slice"></div>
+        <div class="transition-slice"></div>
+    </div>
+
+    <!-- Skip Navigation -->
+    <a href="#main-content" class="skip-link" aria-label="Skip to main content">Skip to content</a>
+
+    <!-- ===================================================
+CUSTOM CURSOR
+=================================================== -->
+
+    <div id="cursor-dot" aria-hidden="true"></div>
+
+    <div id="cursor-ring" aria-hidden="true">
+        <span class="cursor-label"></span>
+    </div>
+
+    <!-- ===================================================
+LOADER
+=================================================== -->
+
+    <div id="loader" role="status" aria-label="Loading NEXUS">
+
+        <div class="loader-bg"></div>
+
+        <div class="loader-center">
+
+            <div class="loader-line"></div>
+
+            <h1 class="loader-logo">
+
+                NEXUS
+
+            </h1>
+
+            <p class="loader-message">
+
+                Architecting Digital Reality
+
+            </p>
+
+            <div class="loader-progress">
+
+                <div class="loader-bar">
+
+                    <div class="loader-fill"></div>
+
+                </div>
+
+                <span id="loader-percent" aria-live="polite">
+
+                    0%
+
+                </span>
+
+            </div>
+
+            <div class="loader-steps">
+
+                <div class="step active">
+                    Initializing Engine
+                </div>
+
+                <div class="step">
+                    Loading Assets
+                </div>
+
+                <div class="step">
+                    Building Scene
+                </div>
+
+                <div class="step">
+                    Preparing Experience
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================
+BACKGROUND
+=================================================== -->
+
+    <div id="background" aria-hidden="true">
+
+        <canvas id="particles"></canvas>
+
+        <div class="gradient-layer"></div>
+
+        <div class="noise-layer"></div>
+
+        <div class="spotlight"></div>
+
+    </div>
+
+    <!-- ===================================================
+PAGE
+=================================================== -->
+
+    <div id="page">
+
+        <!-- ===========================
+NAVIGATION
+============================ -->
+
+        <header>
+
+            <nav class="navbar" role="navigation" aria-label="Main navigation">
+
+                <a href="#hero" class="logo" aria-label="NEXUS Home">
+
+                    <span>N</span>
+
+                </a>
+
+                <ul>
+
+                    <li>
+
+                        <a href="#hero" data-cursor="link">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="#studio" data-cursor="link">
+
+                            Studio
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="#projects" data-cursor="link">
+
+                            Projects
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="#reel" data-cursor="link">
+
+                            Reel
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="#process" data-cursor="link">
+
+                            Process
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="#contact" data-cursor="link">
+
+                            Contact
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+                <div class="nav-button">
+
+                    <a href="#projects" data-cursor="button">
+
+                        Explore
+
+                    </a>
+
+                </div>
+
+                <!-- Hamburger Menu Toggle -->
+                <button class="menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu"
+                    aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </nav>
+
+        </header>
+
+        <!-- ===================================================
+MAIN CONTENT
+=================================================== -->
+
+        <main id="main-content">
+
+            <!-- ===================================================
+HERO
+=================================================== -->
+
+            <section id="hero" aria-label="Hero introduction">
+
+                <div class="hero-container">
+
+                    <div class="hero-left">
+
+
+                        <h1 class="hero-title">
+
+                            <span>ARCHITECTING</span>
+
+                            <span>DIGITAL</span>
+
+                            <span>REALITY</span>
+
+                        </h1>
+
+                        <p class="hero-description">
+
+                            Transforming architectural ideas into cinematic
+                            3D experiences with premium visualization,
+                            photorealistic rendering and interactive storytelling.
+
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="#projects" class="primary-btn" data-cursor="button">
+
+                                View Portfolio
+
+                            </a>
+
+                            <a href="#contact" class="secondary-btn" data-cursor="button">
+
+                                Book Project
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="hero-right">
+
+                        <div id="hero-three" aria-hidden="true">
+
+                            <canvas id="threeCanvas"></canvas>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="scroll-indicator" aria-hidden="true">
+
+                    <span>
+
+                        Scroll
+
+                    </span>
+
+                    <div class="mouse">
+
+                        <div class="wheel"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+FEATURED PROJECT
+=================================================== -->
+
+            <section id="featured" aria-label="Featured projects">
+
+                <div class="section-bg-text" aria-hidden="true">
+                    FEATURED
+                </div>
+
+                <div class="container">
+
+                    <div class="section-heading" data-reveal="mask">
+
+                        <span class="section-tag">
+
+                            Selected Work
+
+                        </span>
+
+                        <h2>
+
+                            Crafted with
+                            <span>Precision.</span>
+
+                        </h2>
+
+                        <p>
+
+                            Every visualization is carefully built from
+                            architectural drawings into cinematic,
+                            photorealistic experiences.
+
+                        </p>
+
+                    </div>
+
+                    <div class="featured-grid">
+
+                        <article class="feature-card large-card" data-cursor="project" data-reveal="scale">
+
+                            <div class="image-wrapper">
+
+                                <img src="assets/images/living-room-wide.png"
+                                    alt="Luxury living room with warm lighting and minimal decor" loading="lazy">
+
+                                <div class="image-overlay"></div>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <div class="project-number">
+
+                                    01
+
+                                </div>
+
+                                <h3>
+
+                                    Luxury Living Room
+
+                                </h3>
+
+                                <p>
+
+                                    Minimal elegance with premium
+                                    lighting simulation.
+
+                                </p>
+
+                                <a href="#" class="card-link" data-cursor="link">
+
+                                    Explore Project
+
+                                    <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+
+                                </a>
+
+                            </div>
+
+                        </article>
+
+                        <article class="feature-card" data-cursor="project" data-reveal="blur">
+
+                            <div class="image-wrapper">
+
+                                <img src="assets/images/ceramic-vases.jpg"
+                                    alt="Photorealistic ceramic vases with natural lighting" loading="lazy">
+
+                                <div class="image-overlay"></div>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <div class="project-number">
+
+                                    02
+
+                                </div>
+
+                                <h3>
+
+                                    Artisan Details
+
+                                </h3>
+
+                                <p>
+
+                                    Handcrafted ceramic vases with
+                                    photorealistic material rendering.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                        <article class="feature-card" data-cursor="project" data-reveal="blur">
+
+                            <div class="image-wrapper">
+
+                                <img src="assets/images/sofa-cushion.jpg"
+                                    alt="Premium sofa fabric texture with realistic weave detail" loading="lazy">
+
+                                <div class="image-overlay"></div>
+
+                            </div>
+
+                            <div class="card-content">
+
+                                <div class="project-number">
+
+                                    03
+
+                                </div>
+
+                                <h3>
+
+                                    Fabric & Texture
+
+                                </h3>
+
+                                <p>
+
+                                    Premium sofa texturing with
+                                    realistic weave and soft shadows.
+
+                                </p>
+
+                            </div>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+SHOWCASE REEL
+=================================================== -->
+
+            <section id="reel" aria-label="Showcase Reel">
+
+                <div class="container">
+
+                    <div class="section-heading" data-reveal="mask">
+
+                        <span class="section-tag">
+
+                            Cinematic Walkthrough
+
+                        </span>
+
+                        <h2>
+
+                            Render <span>Showcase Reel</span>
+
+                        </h2>
+
+                        <p>
+
+                            Experience our photorealistic 3D environments, spatial transitions, and lighting dynamics in
+                            motion.
+
+                        </p>
+
+                    </div>
+
+                    <div class="reel-wrapper glass-panel" data-reveal="scale" data-video-type="local"
+                        data-video-src="assets/video/my-reel.mp4">
+
+                        <div class="reel-preview" id="reel-preview">
+
+                            <img src="assets/images/living-room-wide.png" alt="Showcase Reel Preview"
+                                class="reel-thumbnail">
+
+                            <div class="reel-overlay" aria-hidden="true"></div>
+
+                            <button class="play-btn" id="play-reel-btn" aria-label="Play showcase reel"
+                                data-cursor="button">
+
+                                <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor" aria-hidden="true">
+
+                                    <path d="M8 5v14l11-7z" />
+
+                                </svg>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+ABOUT
+=================================================== -->
+
+            <section id="studio" aria-label="About NEXUS Studio">
+
+                <div class="container">
+
+                    <div class="about-grid">
+
+                        <div class="about-left" data-reveal="parallax">
+
+                            <div class="about-image">
+
+                                <img src="assets/images/coffee-table.jpg"
+                                    alt="Studio workspace with morning light and props" loading="lazy">
+
+                                <div class="about-glow" aria-hidden="true"></div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="about-right">
+
+                            <span class="section-tag" data-reveal="mask">
+
+                                About Studio
+
+                            </span>
+
+                            <h2 data-reveal="mask">
+
+                                Turning Drawings into
+                                <span>Digital Reality.</span>
+
+                            </h2>
+
+                            <p data-reveal="blur">
+
+                                My workflow combines precision,
+                                architecture and storytelling to create
+                                visuals that sell ideas before they are
+                                built.
+
+                            </p>
+
+                            <div class="stats" role="list" aria-label="Studio statistics">
+
+                                <div class="stat" role="listitem" data-reveal="scale">
+
+                                    <h3>20+</h3>
+
+                                    <span>Projects</span>
+
+                                </div>
+
+                                <div class="stat" role="listitem" data-reveal="scale">
+
+                                    <h3>4K</h3>
+
+                                    <span>Render Quality</span>
+
+                                </div>
+
+                                <div class="stat" role="listitem" data-reveal="scale">
+
+                                    <h3>100%</h3>
+
+                                    <span>Client Satisfaction</span>
+
+                                </div>
+
+                            </div>
+
+                            <a href="#projects" class="primary-btn" data-cursor="button" data-reveal="blur">
+
+                                View Complete Portfolio
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+MARQUEE
+=================================================== -->
+
+            <section id="marquee" aria-hidden="true">
+
+                <div class="marquee">
+
+                    <div class="track">
+
+                        <span>BLENDER</span>
+
+                        <span>ARCHVIZ</span>
+
+                        <span>INTERIOR</span>
+
+                        <span>3D FLOOR PLANS</span>
+
+                        <span>ANIMATION</span>
+
+                        <span>REAL ESTATE</span>
+
+                        <span>BLENDER</span>
+
+                        <span>ARCHVIZ</span>
+
+                        <span>INTERIOR</span>
+
+                        <span>3D FLOOR PLANS</span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+PORTFOLIO
+=================================================== -->
+
+            <section id="projects" aria-label="Project portfolio">
+
+                <div class="container">
+
+                    <div class="section-heading" data-reveal="mask">
+
+                        <span class="section-tag">
+
+                            Portfolio
+
+                        </span>
+
+                        <h2>
+
+                            Latest Projects
+
+                        </h2>
+
+                    </div>
+
+                    <div class="portfolio-top">
+
+                        <input id="search-project" type="search" placeholder="Search Project..."
+                            aria-label="Search projects">
+
+                        <div class="filters" role="group" aria-label="Filter projects by category">
+                            <!-- Filter buttons generated dynamically from JSON categories -->
+                        </div>
+
+                    </div>
+
+                    <div id="projects-grid" class="projects-grid" role="list" aria-label="Project gallery">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+VIEWER
+=================================================== -->
+
+            <div id="viewer" role="dialog" aria-modal="true" aria-label="Project viewer" aria-hidden="true">
+
+                <div class="viewer-backdrop"></div>
+
+                <div class="viewer-container">
+
+                    <button id="viewer-close" aria-label="Close viewer" data-cursor="button">
+
+                        ✕
+
+                    </button>
+
+                    <div class="viewer-left">
+
+                        <button class="viewer-arrow prev" aria-label="Previous project" data-cursor="button">
+
+                            ←
+
+                        </button>
+
+                        <div class="viewer-image-wrap">
+                            <img id="viewer-image" alt="" draggable="false">
+
+                            <!-- Before/After Comparison Slider -->
+                            <div id="viewer-comparison" class="comparison-container" style="display:none;">
+                                <div class="comparison-images">
+                                    <img class="comparison-after" src="" alt="After — Furnished render">
+                                    <img class="comparison-before" src="" alt="Before — Bare model">
+                                </div>
+                                <input type="range" min="0" max="100" value="50"
+                                    aria-label="Drag to compare before and after" class="comparison-slider">
+                                <div class="comparison-line" aria-hidden="true"></div>
+                                <div class="comparison-handle" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor"
+                                        viewBox="0 0 256 256">
+                                        <rect width="256" height="256" fill="none"></rect>
+                                        <line x1="128" y1="40" x2="128" y2="216" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line>
+                                        <line x1="96" y1="128" x2="16" y2="128" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line>
+                                        <polyline points="48 160 16 128 48 96" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline>
+                                        <line x1="160" y1="128" x2="240" y2="128" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line>
+                                        <polyline points="208 96 240 128 208 160" fill="none" stroke="currentColor"
+                                            stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="comparison-labels" aria-hidden="true">
+                                    <span class="label-before">BEFORE</span>
+                                    <span class="label-after">AFTER</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="viewer-arrow next" aria-label="Next project" data-cursor="button">
+
+                            →
+
+                        </button>
+
+                        <div class="viewer-thumbnails" role="listbox" aria-label="Project image thumbnails">
+                            <!-- Thumbnails generated dynamically -->
+                        </div>
+
+                    </div>
+
+                    <div class="viewer-right">
+
+                        <span id="viewer-category"></span>
+
+                        <h2 id="viewer-title"></h2>
+
+                        <p id="viewer-description"></p>
+
+                        <div class="viewer-meta">
+
+                            <div>
+
+                                <label>Software</label>
+
+                                <span id="viewer-software"></span>
+
+                            </div>
+
+                            <div>
+
+                                <label>Resolution</label>
+
+                                <span id="viewer-resolution"></span>
+
+                            </div>
+
+                            <div>
+
+                                <label>Year</label>
+
+                                <span id="viewer-year"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="viewer-tags" id="viewer-tags">
+                            <!-- Tags generated dynamically -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================================
+PROCESS
+=================================================== -->
+
+            <section id="process" aria-label="Our process">
+                <div class="container">
+                    <div class="section-heading" data-reveal="mask">
+                        <span class="section-tag">Workflow</span>
+                        <h2>From <span>Concept</span> to Delivery</h2>
+                        <p>A clear, collaborative process keeps each stage precise, fast, and aligned with your vision.
+                        </p>
+                    </div>
+                    <div class="process-grid">
+                        <div class="process-card glass-panel" data-reveal="scale">
+                            <span>01</span>
+                            <h3>Brief &amp; Vision</h3>
+                            <p>We define the narrative, goals, and visual direction before the first render begins.</p>
+                        </div>
+                        <div class="process-card glass-panel" data-reveal="scale">
+                            <span>02</span>
+                            <h3>Model &amp; Compose</h3>
+                            <p>Architecture, lighting, and materials are developed into a polished cinematic scene.</p>
+                        </div>
+                        <div class="process-card glass-panel" data-reveal="scale">
+                            <span>03</span>
+                            <h3>Render &amp; Refine</h3>
+                            <p>Final images and animations are exported with careful polish and client feedback.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- ===================================================
+FAQ
+=================================================== -->
+
+            <section id="faq" aria-label="Frequently asked questions">
+
+                <div class="container">
+
+                    <div class="section-heading" data-reveal="mask">
+                        <span class="section-tag">FAQ</span>
+                        <h2>Common <span>Questions.</span></h2>
+                        <p>Everything you need to know before starting your project.</p>
+                    </div>
+
+                    <div class="faq-list" role="list">
+
+                        <div class="faq-item glass-panel" data-reveal="blur" role="listitem">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>What software do you use for rendering?</span>
+                                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                            <div class="faq-answer" aria-hidden="true">
+                                <p>I use Blender with the Cycles render engine for all photorealistic visualization work. This includes interior rendering, 3D floorplans, and cinematic animations &mdash; all at 4K resolution or higher.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-panel" data-reveal="blur" data-reveal-delay="1" role="listitem">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>How long does a typical project take?</span>
+                                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                            <div class="faq-answer" aria-hidden="true">
+                                <p>A single still image typically takes 3&ndash;5 business days. Full 3D floorplans take 5&ndash;10 days depending on complexity. Animation projects are scoped individually &mdash; usually 2&ndash;4 weeks for a 30-60 second walkthrough.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-panel" data-reveal="blur" data-reveal-delay="2" role="listitem">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>What do you need from me to start?</span>
+                                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                            <div class="faq-answer" aria-hidden="true">
+                                <p>Architectural floor plans (PDF/DWG), reference images for the desired style and mood, and any specific material or furniture preferences. The more detail you provide, the closer the first draft will be to your vision.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-panel" data-reveal="blur" data-reveal-delay="3" role="listitem">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>What are your pricing tiers?</span>
+                                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                            <div class="faq-answer" aria-hidden="true">
+                                <p><strong>4-View Render Package &mdash;</strong> &#8377;1,000 for four photorealistic 4K renders (top view, orthographic, perspective &amp; detail) with two revision rounds.<br>
+                                <strong>Renders + Walkthrough Reel &mdash;</strong> &#8377;2,000 for the full 4-view package combined with a cinematic walkthrough animation.<br>
+                                <strong>Custom Projects &mdash;</strong> Have something unique in mind? Contact for a personalized quote.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass-panel" data-reveal="blur" data-reveal-delay="4" role="listitem">
+                            <button class="faq-question" aria-expanded="false">
+                                <span>Do you offer revisions?</span>
+                                <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                            </button>
+                            <div class="faq-answer" aria-hidden="true">
+                                <p>Yes &mdash; every project includes two rounds of revisions at no extra cost. Additional revision rounds can be arranged at a flat fee. My goal is 100% satisfaction with every delivery.</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ===================================================
+CONTACT
+=================================================== -->
+
+            <section id="contact" aria-label="Contact NEXUS">
+                <div class="container">
+                    <div class="contact-card glass-panel" data-reveal="scale">
+                        <span class="section-tag">Contact</span>
+                        <h2>Let&rsquo;s build <span>your next vision</span>.</h2>
+                        <p>Available for premium architectural visualization, real estate storytelling, and cinematic 3D concepts.</p>
+                        <div class="hero-buttons">
+                            <a href="mailto:hello@nexusstudio.com" class="primary-btn" data-cursor="button">hello@nexusstudio.com</a>
+                            <a href="#contact" class="secondary-btn" data-cursor="button">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+                                Book a Call
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===================================================
+FOOTER
+=================================================== -->
+
+        <footer id="site-footer" role="contentinfo">
+            <div class="container">
+
+                <div class="footer-grid">
+
+                    <div class="footer-brand">
+                        <a href="#hero" class="footer-logo" aria-label="NEXUS Home">NEXUS</a>
+                        <p>Premium 3D architectural visualization studio. Turning drawings into cinematic digital reality.</p>
+                        <div class="footer-socials">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-cursor="link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                            </a>
+                            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" data-cursor="link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.332-1.761-1.753-2.142-2.58-2.142-1.271 0-2.117.743-2.385 2.142zM9.17 18.5H2V5.5h7.377c2.594 0 4.272 1.591 4.272 3.652 0 1.467-.79 2.516-1.893 3.023 1.452.456 2.395 1.735 2.395 3.349 0 2.208-1.702 3.976-4.981 3.976zm-4.1-5.725v3.474h3.87c1.176 0 2.142-.551 2.142-1.735 0-1.313-.987-1.739-2.19-1.739H5.07zm0-2.032h3.391c1.024 0 1.866-.473 1.866-1.574 0-1.2-.858-1.584-1.866-1.584H5.07v3.158z"></path></svg>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-cursor="link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            </a>
+                            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-cursor="link">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="footer-links">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="#hero" data-cursor="link">Home</a></li>
+                            <li><a href="#studio" data-cursor="link">Studio</a></li>
+                            <li><a href="#projects" data-cursor="link">Projects</a></li>
+                            <li><a href="#process" data-cursor="link">Process</a></li>
+                            <li><a href="#contact" data-cursor="link">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-links">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#projects" data-cursor="link">Interior Renders</a></li>
+                            <li><a href="#projects" data-cursor="link">3D Floorplans</a></li>
+                            <li><a href="#reel" data-cursor="link">Cinematic Reels</a></li>
+                            <li><a href="#projects" data-cursor="link">Exterior Elevations</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-newsletter">
+                        <h4>Stay Updated</h4>
+                        <p>Get notified when new projects drop.</p>
+                        <form class="newsletter-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓';this.querySelector('input').disabled=true;">
+                            <input type="email" placeholder="your@email.com" aria-label="Email for newsletter" required>
+                            <button type="submit" class="primary-btn" data-cursor="button">Subscribe</button>
+                        </form>
+                    </div>
+
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2026 NEXUS Studio. All rights reserved.</p>
+                    <p>Crafted with precision in Blender.</p>
+                </div>
+
+            </div>
+        </footer>
+
+        <!-- Back to Top -->
+        <button id="back-to-top" aria-label="Back to top" data-cursor="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+        </button>
+
+    </div>
+
+    <!-- ===================================================
+SCRIPTS
+=================================================== -->
+    <script src="js/loader.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/trail.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/threeScene.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/light.js"></script>
+
+</body>
+
+</html>
