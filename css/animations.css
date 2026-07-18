@@ -1,0 +1,173 @@
+/*=========================================================
+ NEXUS V5 — Animation System
+ Varied reveal types instead of repetitive fades
+==========================================================*/
+
+:root{
+--gold-soft:rgba(214,180,106,.16);
+}
+
+/*=========================================================
+ REVEAL STATES — Initial hidden states
+=========================================================*/
+
+[data-reveal]{
+opacity:0;
+will-change:transform,opacity,filter;
+}
+
+/* Mask reveal — slides up from behind a clip */
+[data-reveal="mask"]{
+clip-path:inset(100% 0 0 0);
+transform:translateY(30px);
+}
+
+[data-reveal="mask"].revealed{
+clip-path:inset(0 0 0 0);
+transform:translateY(0);
+opacity:1;
+transition:clip-path .9s cubic-bezier(.16,1,.3,1),
+           transform .9s cubic-bezier(.16,1,.3,1),
+           opacity .6s ease;
+}
+
+/* Blur reveal — fades in from blurred */
+[data-reveal="blur"]{
+filter:blur(20px);
+transform:translateY(40px);
+}
+
+[data-reveal="blur"].revealed{
+filter:blur(0);
+transform:translateY(0);
+opacity:1;
+transition:filter 1s cubic-bezier(.16,1,.3,1),
+           transform 1s cubic-bezier(.16,1,.3,1),
+           opacity .8s ease;
+}
+
+/* Scale reveal — scales up from smaller */
+[data-reveal="scale"]{
+transform:scale(.85) translateY(40px);
+}
+
+[data-reveal="scale"].revealed{
+transform:scale(1) translateY(0);
+opacity:1;
+transition:transform 1s cubic-bezier(.16,1,.3,1),
+           opacity .7s ease;
+}
+
+/* Parallax reveal — slides up with parallax feel */
+[data-reveal="parallax"]{
+transform:translateY(80px);
+}
+
+[data-reveal="parallax"].revealed{
+transform:translateY(0);
+opacity:1;
+transition:transform 1.2s cubic-bezier(.16,1,.3,1),
+           opacity .8s ease;
+}
+
+/*=========================================================
+ STAGGER DELAYS — Applied via JS inline or class
+=========================================================*/
+
+[data-reveal-delay="1"]{transition-delay:.1s !important;}
+[data-reveal-delay="2"]{transition-delay:.2s !important;}
+[data-reveal-delay="3"]{transition-delay:.3s !important;}
+[data-reveal-delay="4"]{transition-delay:.4s !important;}
+[data-reveal-delay="5"]{transition-delay:.5s !important;}
+
+/*=========================================================
+ FEATURE CARD HOVER GLOW
+=========================================================*/
+
+@keyframes pulseGlow{
+0%,100%{box-shadow:0 0 0 rgba(214,180,106,0);}
+50%{box-shadow:0 0 30px rgba(214,180,106,.2);}
+}
+
+.feature-card:hover{
+animation:pulseGlow 1.8s ease-in-out infinite;
+}
+
+/*=========================================================
+ LIGHT SWEEP — For cards and panels
+=========================================================*/
+
+@keyframes lightSweep{
+from{
+transform:translateX(-100%) rotate(25deg);
+}
+to{
+transform:translateX(200%) rotate(25deg);
+}
+}
+
+/*=========================================================
+ PROJECT CARD ENTRANCE (applied via JS)
+=========================================================*/
+
+.project-card-enter{
+opacity:0;
+transform:translateY(60px) scale(.95);
+filter:blur(8px);
+}
+
+.project-card-enter.visible{
+opacity:1;
+transform:translateY(0) scale(1);
+filter:blur(0);
+transition:transform .8s cubic-bezier(.16,1,.3,1),
+           opacity .6s ease,
+           filter .8s ease;
+}
+
+/*=========================================================
+ PERSPECTIVE TILT (hover utility)
+=========================================================*/
+
+.perspective-tilt{
+transition:transform .5s cubic-bezier(.22,.61,.36,1);
+transform-style:preserve-3d;
+}
+
+/*=========================================================
+ REDUCED MOTION
+=========================================================*/
+
+@media(prefers-reduced-motion:reduce){
+
+*,
+*::before,
+*::after{
+animation-duration:0.01ms !important;
+animation-iteration-count:1 !important;
+transition-duration:0.01ms !important;
+scroll-behavior:auto !important;
+}
+
+[data-reveal]{
+opacity:1 !important;
+transform:none !important;
+filter:none !important;
+clip-path:none !important;
+}
+
+.track{
+animation:none !important;
+}
+
+.wheel{
+animation:none !important;
+}
+
+.gradient-layer,
+body::before,
+body::after{
+animation:none !important;
+}
+
+}
